@@ -1,4 +1,5 @@
 [Home](Home) |
 [拵え・染色ガイド（色の付け方）](拵え・染色ガイド（色の付け方）) |
 [属性一覧と属性コマンド](Elemental-System) |
+[封と呪（Feyn NBT）](Feyn-Seal) |
 [属性持ち歩きデバフと適性attribute](Elemental-Aptitude)

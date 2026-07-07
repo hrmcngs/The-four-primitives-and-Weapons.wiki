@@ -1,7 +1,7 @@
 # 属性持ち歩きデバフと適性attribute
 
 属性または呪を持つ武器を直接持っている場合、または `Feyn:"sigiled"` ではない鞘に入れて持ち歩く場合、プレイヤーに属性デバフが発生します。
-封付き鞘 (`Feyn:"sigiled"`) は中の武器の属性/呪を遮断します。
+封付き鞘 (`Feyn:"sigiled"`) は中の武器の属性/呪を遮断します。封の詳しい仕様は [封と呪（Feyn NBT）](Feyn-Seal) を見てください。
 
 ## 適性の計算
 
@@ -29,7 +29,7 @@
 | `the_four_primitives_and_weapons:wind_aptitude` | 風: 満腹度exhaustion増加 |
 | `the_four_primitives_and_weapons:ice_aptitude` | 氷: 移動速度低下 |
 | `the_four_primitives_and_weapons:thunder_aptitude` | 雷: 防具強度低下 |
-| `the_four_primitives_and_weapons:electric_aptitude` | 電気: 攻撃速度低下 |
+| `the_four_primitives_and_weapons:electric_aptitude` | 電気: 攻撃速度低下、導体防具装備時の感電ダメージ |
 | `the_four_primitives_and_weapons:corrosion_aptitude` | 侵食: 防御力低下 |
 | `the_four_primitives_and_weapons:holy_aptitude` | 聖: 発光 |
 | `the_four_primitives_and_weapons:dark_aptitude` | 闇: Darkness付与 |
