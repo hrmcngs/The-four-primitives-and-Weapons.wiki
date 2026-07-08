@@ -21,7 +21,7 @@
 | 血 | `BLOOD` / `blood` | Rivers of Blood系 / NBT付与 | 聖 |
 | 消滅 | `ERASURE` / `erasure` | `ErasureBookItem` | なし |
 | 魂 | `SOUL` / `soul` | `SoulBookItem` / NBT付与 | 聖 |
-| 燐火 | `SOUL_FIRE` / `soul_fire` | 炎+魂 1:1 合成 / `SoulFireBookItem` / `RinkaBookItem` | 水 |
+| 燐火 | `SOUL_FIRE` / `soul_fire` | 炎+魂 1:1 合成 / `SoulFireBookItem` | 水 |
 
 カウンター属性の魔導書を `book` スロットなどに装備していると、対応する属性ダメージを無効化できます。
 `StormItem` は風+水+雷の複合本として扱われ、電気、雷、火、侵食、水へのカウンターになります。
