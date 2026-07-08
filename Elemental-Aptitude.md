@@ -36,6 +36,11 @@
 | `the_four_primitives_and_weapons:miasma_aptitude` | 瘴気: 回復量低下 |
 | `the_four_primitives_and_weapons:blood_aptitude` | 血: 微量DoT |
 | `the_four_primitives_and_weapons:erasure_aptitude` | 消滅: 混乱 |
+| `the_four_primitives_and_weapons:soul_aptitude` | 魂: 最大体力低下 + 魂粒子 |
+| `the_four_primitives_and_weapons:soul_fire_aptitude` | 燐火: 青白い炎反動 + 最大体力低下 |
 | `the_four_primitives_and_weapons:curse_aptitude` | 呪: 体力低下/攻撃上昇 |
+
+`ElementType:"fire"` と `ElementType2:"soul"` が同じレベルで1:1の場合、持ち歩きデバフは燐火として扱われます。
+その場合は `soul_fire_aptitude` が対応します。1:1でない場合は、通常の炎/魂として判定されます。
 
 アドオン装備は通常の attribute modifier でこれらの適性を付与できます。

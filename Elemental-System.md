@@ -1,6 +1,7 @@
 # 属性一覧と属性コマンド
 
 属性はアイテムNBTの `ElementType` と `ElementLevel` で管理されます。
+炎+魂の燐火合成だけは、内部NBTに `ElementType2` / `ElementLevel2` を追加して2属性を保持できます。
 `ElementType` は大文字小文字どちらでも読めます。魔導書系アイテムは手持ち、オフハンド、またはCuriosの `book` スロットに装備すると攻撃や属性防御に使われます。
 
 ## 属性一覧
@@ -19,6 +20,8 @@
 | 瘴気 | `MIASMA` / `miasma` | `MiasmaBookItem` | 聖 |
 | 血 | `BLOOD` / `blood` | Rivers of Blood系 / NBT付与 | 聖 |
 | 消滅 | `ERASURE` / `erasure` | `ErasureBookItem` | なし |
+| 魂 | `SOUL` / `soul` | `SoulBookItem` / NBT付与 | 聖 |
+| 燐火 | `SOUL_FIRE` / `soul_fire` | 炎+魂 1:1 合成 / `SoulFireBookItem` / `RinkaBookItem` | 水 |
 
 カウンター属性の魔導書を `book` スロットなどに装備していると、対応する属性ダメージを無効化できます。
 `StormItem` は風+水+雷の複合本として扱われ、電気、雷、火、侵食、水へのカウンターになります。
@@ -39,6 +42,8 @@
 | 瘴気 | 回復阻害、DoT、高レベルで回復完全阻害。 |
 | 血 | 血属性DoT系の特殊効果。 |
 | 消滅 | 通常攻撃は普通に通し、防御側では遠距離攻撃、属性攻撃、属性武器/魔導書を持つ相手の攻撃を無効化します。 |
+| 魂 | 対象の残り体力が低いほど追加ダメージ。 |
+| 燐火 | 炎+魂が同じレベルで1:1の時の表示/実効属性。対象の残り体力が低いほど追加ダメージを与え、青白い魂の炎で燃やします。 |
 
 属性武器を直持ちするか、封なし鞘に入れて持ち歩くと、属性ごとの持ち歩きデバフが発生します。
 封付き鞘 (`Feyn:"sigiled"`) は中の武器の属性/呪を遮断します。
@@ -50,9 +55,19 @@
 /give @p minecraft:diamond_sword{ElementType:"HOLY",ElementLevel:10}
 /give @p the_four_primitives_and_weapons:old_katana{ElementType:"ICE",ElementLevel:5}
 /give @p the_four_primitives_and_weapons:old_katana{ElementType:"erasure",ElementLevel:1}
+/give @p the_four_primitives_and_weapons:old_katana{ElementType:"fire",ElementLevel:5,ElementType2:"soul",ElementLevel2:5}
 ```
 
 `ElementLevel` は基本的に1以上です。テストコマンド側では1から100までを受け付けます。
+
+炎と魂が `ElementLevel` / `ElementLevel2` で同じ値になっている時だけ、表示名と実効処理が燐火になります。
+内部NBTは `SOUL_FIRE` に置き換わらず、炎と魂の2属性のまま残ります。レベルが違う場合は燐火にはならず、通常の属性として扱われます。
+
+## 属性合成
+
+レアリティ強化台で中央アイテムと触媒枠の片方が同レベルの `FIRE` + `SOUL` になると、出力は燐火として表示されます。
+この時もNBTは `ElementType:"fire"` と `ElementType2:"soul"` のように2属性を保持し、`ElementType:"soul_fire"` にはしません。
+アドオン魔導書やNBTで属性が付いたアドオン武器でも、炎と魂が1:1なら同じ判定になります。
 
 ## 適性attributeをコマンドで設定する
 
@@ -96,7 +111,7 @@
 コマンドで使う属性名:
 
 ```text
-fire, ice, water, wind, thunder, electric, corrosion, holy, dark, miasma, blood, erasure
+fire, ice, water, wind, thunder, electric, corrosion, holy, dark, miasma, blood, erasure, soul, soul_fire
 ```
 
 `/test element`、`/test elementall`、`/test damage`、`/test damageall` の補完候補は攻撃用属性中心なので、`erasure` は補完に出ません。
