@@ -29,10 +29,12 @@
 次の例は、金の剣をメインハンドに持っている間、攻撃範囲を2ブロック加算します。
 
 ```mcfunction
-/give @p minecraft:golden_sword{AttributeModifiers:[{AttributeName:"forge:entity_reach",Name:"Attack Range",Amount:2.0d,Operation:0,UUID:[I;823412005,940381064,587177004,-731400890],Slot:"mainhand"}]}
+/give @p minecraft:golden_sword{AttributeModifiers:[{AttributeName:"forge:entity_reach",Amount:2.0d,Operation:0,UUID:[I;823412005,940381064,587177004,-731400890],Slot:"mainhand"}]}
 ```
 
 `Amount` は最終的な距離ではなく加算値です。初期値3に `Amount:2.0d` を設定した場合、装備中の攻撃範囲は5ブロックになります。短くする場合は負数を指定できます。
+
+`Name` は省略できます。`AttributeName` が設定されていれば、MODが内部名を自動的に補完します。
 
 ツールチップでは、指定した `When in ...` の欄に、攻撃力・攻撃速度と同じ緑色の書式で「最終値 攻撃範囲」と表示されます。たとえば初期値3に `Amount:2.0d` を設定した場合の表示は `5 攻撃範囲` です。MOD内の武器だけでなく、バニラや他MODのアイテムにも設定できます。
 
@@ -52,7 +54,7 @@
 オフハンドに持っている間だけ1ブロック加算する例:
 
 ```mcfunction
-/give @p minecraft:golden_sword{AttributeModifiers:[{AttributeName:"forge:entity_reach",Name:"Offhand Attack Range",Amount:1.0d,Operation:0,UUID:[I;193746281,1203948576,-835729104,629174305],Slot:"offhand"}]}
+/give @p minecraft:golden_sword{AttributeModifiers:[{AttributeName:"forge:entity_reach",Amount:1.0d,Operation:0,UUID:[I;193746281,1203948576,-835729104,629174305],Slot:"offhand"}]}
 ```
 
 同じアイテムへ複数のattribute modifierを設定する場合は、それぞれ異なるUUIDを使用してください。
