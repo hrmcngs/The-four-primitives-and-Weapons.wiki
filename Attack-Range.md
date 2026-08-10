@@ -1,6 +1,6 @@
 # 攻撃範囲attribute
 
-攻撃範囲は Forge の `forge:entity_reach` attribute で設定できます。
+攻撃範囲は `the_four_primitives_and_weapons:entity_reach` attribute で設定できます。
 初期値は3ブロックです。
 
 ## プレイヤーへ直接設定する
@@ -8,28 +8,28 @@
 攻撃範囲の基礎値を5ブロックにする:
 
 ```mcfunction
-/attribute @s forge:entity_reach base set 5
+/attribute @s the_four_primitives_and_weapons:entity_reach base set 5
 ```
 
 現在値を確認する:
 
 ```mcfunction
-/attribute @s forge:entity_reach get
+/attribute @s the_four_primitives_and_weapons:entity_reach get
 ```
 
 基礎値を初期値の3ブロックへ戻す:
 
 ```mcfunction
-/attribute @s forge:entity_reach base set 3
+/attribute @s the_four_primitives_and_weapons:entity_reach base set 3
 ```
 
 ## アイテムへ設定する
 
-`AttributeModifiers` に `forge:entity_reach` を指定すると、装備中だけ攻撃範囲を変更できます。
+`AttributeModifiers` に `the_four_primitives_and_weapons:entity_reach` を指定すると、装備中だけ攻撃範囲を変更できます。
 次の例は、金の剣をメインハンドに持っている間、攻撃範囲を2ブロック加算します。
 
 ```mcfunction
-/give @p minecraft:golden_sword{AttributeModifiers:[{AttributeName:"forge:entity_reach",Amount:2.0d,Operation:0,UUID:[I;823412005,940381064,587177004,-731400890],Slot:"mainhand"}]}
+/give @p minecraft:golden_sword{AttributeModifiers:[{AttributeName:"the_four_primitives_and_weapons:entity_reach",Amount:2.0d,Operation:0,UUID:[I;823412005,940381064,587177004,-731400890],Slot:"mainhand"}]}
 ```
 
 `Amount` は最終的な距離ではなく加算値です。初期値3に `Amount:2.0d` を設定した場合、装備中の攻撃範囲は5ブロックになります。短くする場合は負数を指定できます。
@@ -54,7 +54,7 @@
 オフハンドに持っている間だけ1ブロック加算する例:
 
 ```mcfunction
-/give @p minecraft:golden_sword{AttributeModifiers:[{AttributeName:"forge:entity_reach",Amount:1.0d,Operation:0,UUID:[I;193746281,1203948576,-835729104,629174305],Slot:"offhand"}]}
+/give @p minecraft:golden_sword{AttributeModifiers:[{AttributeName:"the_four_primitives_and_weapons:entity_reach",Amount:1.0d,Operation:0,UUID:[I;193746281,1203948576,-835729104,629174305],Slot:"offhand"}]}
 ```
 
 同じアイテムへ複数のattribute modifierを設定する場合は、それぞれ異なるUUIDを使用してください。
