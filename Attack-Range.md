@@ -3,6 +3,8 @@
 攻撃範囲は `the_four_primitives_and_weapons:entity_reach` attribute で設定できます。
 初期値は3ブロックです。
 
+旧IDの `forge:entity_reach` が付いた既存アイテムも互換表示されますが、新しいアイテムにはMOD側のIDを使用してください。
+
 ## プレイヤーへ直接設定する
 
 攻撃範囲の基礎値を5ブロックにする:
