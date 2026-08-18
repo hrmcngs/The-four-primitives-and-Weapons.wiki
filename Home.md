@@ -5,3 +5,4 @@
 - [封と呪（Feyn NBT）](Feyn-Seal)
 - [属性持ち歩きデバフと適性attribute](Elemental-Aptitude)
 - [攻撃範囲attribute](Attack-Range)
+- [レアリティシステム・ツールチップ枠・giveコマンド](Rarity-System)
