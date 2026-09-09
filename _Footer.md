@@ -5,4 +5,5 @@
 [属性持ち歩きデバフと適性attribute](Elemental-Aptitude) |
 [攻撃範囲attribute](Attack-Range) |
 [回避率attribute](Evasion) |
-[ラック・刺した武器の微調整](Weapon-Edit)
+[ラック・刺した武器の微調整](Weapon-Edit) |
+[戦地設営の杭・刀の設置と回収](Planted-Weapons)

@@ -8,3 +8,5 @@
 - [回避率attribute](Evasion)
 - [レアリティシステム・ツールチップ枠・giveコマンド](Rarity-System)
 - [ラック・刺した武器の微調整（共通コマンド）](Weapon-Edit)
+
+- [戦地設営の杭・刀の設置と回収](Planted-Weapons)
