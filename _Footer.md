@@ -4,4 +4,5 @@
 [封と呪（Feyn NBT）](Feyn-Seal) |
 [属性持ち歩きデバフと適性attribute](Elemental-Aptitude) |
 [攻撃範囲attribute](Attack-Range) |
-[回避率attribute](Evasion)
+[回避率attribute](Evasion) |
+[ラック・刺した武器の微調整](Weapon-Edit)

@@ -7,3 +7,4 @@
 - [攻撃範囲attribute](Attack-Range)
 - [回避率attribute](Evasion)
 - [レアリティシステム・ツールチップ枠・giveコマンド](Rarity-System)
+- [ラック・刺した武器の微調整（共通コマンド）](Weapon-Edit)
