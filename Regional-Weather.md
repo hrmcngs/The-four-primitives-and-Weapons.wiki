@@ -1,0 +1,87 @@
+# バイオーム別の天気
+
+オーバーワールドに、WMOの現在天気コード（表4677）を参考にした11種類の天候と晴れを追加しています。コードは分類の参考であり、観測履歴まで含むWMO通報の完全な再現ではありません。バイオームの制限はこのMODのゲームルールです。
+
+出典: [WMO Code 4677（NOAA公開資料）](https://www.nodc.noaa.gov/archive/arc0021/0002199/1.1/data/0-data/HTML/WMO-CODE/WMO4677.HTM)
+
+## コマンド
+
+管理者権限（レベル2）が必要です。
+
+| コマンド | 天候 | WMO参考コード |
+| --- | --- | --- |
+| `/climate set clear` | 晴れ | — |
+| `/climate set fog` | 霧 | 45 |
+| `/climate set drizzle` | 霧雨 | 51 |
+| `/climate set rain` | 雨 | 63 |
+| `/climate set heavy_rain` | 強い雨 | 65 |
+| `/climate set snow` | 雪 | 73 |
+| `/climate set heavy_snow` | 強い雪 | 75 |
+| `/climate set showers` | にわか雨 | 80 |
+| `/climate set thunderstorm` | 雷雨 | 95 |
+| `/climate set hail` | 雷を伴うひょう | 96 |
+| `/climate set sandstorm` | 砂嵐 | 31 |
+| `/climate set blowing_snow` | 地吹雪 | 38 |
+| `/climate auto` | 種類の固定を解除 | — |
+| `/climate status` | 現在地の天候を表示 | — |
+
+指定した種類はワールドに保存され、参加・リスポーン・ディメンション移動時にも同期されます。種類の指定はオーバーワールド全体で共有し、実際に発生するかは各地点のバイオームと時刻で判定します。禁止された場所では晴れになります。
+
+降水を伴う種類を指定すると、バニラの降水時間を12000 tick（通常速度で約10分）に設定します。種類の固定自体に有効期限はありませんが、降水時間が終わると雨・雪・ひょうは止まります。`/weather clear`でも降水を止められます。霧・砂嵐・地吹雪の固定を止める場合は`/climate set clear`または`/climate auto`を使ってください。自動に戻す操作だけではバニラの雨は開始しません。
+
+## 発生条件
+
+| 場所 | 発生する天候・制限 |
+| --- | --- |
+| 通常の温暖な降水バイオーム | 雨系・雷雨・ひょう。雪・砂嵐は発生しない |
+| 湿潤バイオーム（downfallが0.7以上） | 条件を満たす雨系に加えて霧 |
+| その地点でバニラが雪と判定する寒冷地 | 雪・強い雪・地吹雪。液体の雨は発生しない |
+| 砂漠 | 昼は雨なし。夜（13000以上23000未満）は雨・霧雨・強い雨・にわか雨を許可。砂嵐あり。雷雨・ひょう・霧・雪なし |
+| 荒野・侵食された荒野・森のある荒野 | 砂嵐あり。雨・雪・雷・霧なし |
+| サバンナ・サバンナの高原・吹きさらしのサバンナ | 雨・雪・雷・霧・砂嵐なし |
+| ネザー・エンド・その他のディメンション | この追加天候の対象外 |
+
+砂漠は毎晩必ず雨になるわけではありません。ワールドが降水中で、夜の条件も満たすと雨が降ります。自動モードでは、昼の砂漠の降水期間は砂嵐になります。
+
+砂漠の夜の雨を確認するには、砂漠に移動して次を実行します。
+
+```mcfunction
+/time set 18000
+/climate set rain
+/climate status
+```
+
+自動天候の雨を確認する場合は次の順番です。
+
+```mcfunction
+/climate auto
+/weather rain
+```
+
+自動モードはバニラの雨・雷の周期を使い、6000 tickごとのパターンとバイオーム条件から種類を選びます。晴天時の湿潤地では一部の明け方に霧が出ます。にわか雨は600 tick周期で360 tickの降水と240 tickの休止を繰り返します。
+
+## 見た目とゲーム内判定
+
+雨・雪の描画、雨に濡れる判定、降水を受けるブロック、積雪、落雷を地域の天候に合わせます。霧・砂嵐・地吹雪は視界や粒子で表現し、ひょうには粒子を追加しています。ひょう・砂嵐による専用ダメージはありません。
+
+バニラの空の暗さや雲、シェーダーの濡れ表現の一部はワールド共通の雨状態を参照します。すべての空の表現がバイオーム境界で切り替わるわけではありません。VanillaLite 2.0.7-testでは、薄い霧雨の透過と地域の霧・砂嵐・地吹雪の視界に対応しています。
+
+天文現象の設定とは独立しているため、月の色・サイズ・月相・流星・日食・月食と併用できます。
+
+## メニューとデータパック
+
+`sh/menu.sh`のtimeコマンド生成から天候も選択できます。直接起動する場合は`bash sh/generate/generate-time-commands.sh`です。
+
+バイオーム制限は以下のタグで拡張できます。
+
+```text
+data/the_four_primitives_and_weapons/tags/worldgen/biome/weather/no_rain.json
+data/the_four_primitives_and_weapons/tags/worldgen/biome/weather/no_snow.json
+data/the_four_primitives_and_weapons/tags/worldgen/biome/weather/no_thunder.json
+data/the_four_primitives_and_weapons/tags/worldgen/biome/weather/no_fog.json
+data/the_four_primitives_and_weapons/tags/worldgen/biome/weather/sandstorms.json
+```
+
+例えば`no_rain.json`に`{"replace":false,"values":["minecraft:desert"]}`を追加すると、砂漠の夜間の例外より禁止タグが優先され、砂漠でも雨が降らなくなります。`sandstorms`は乾燥バイオームに対して有効です。タグから禁止を外しても、寒冷地・乾燥地などの基本条件は残ります。
+
+検証: `bash sh/test/test-regional-weather.sh`

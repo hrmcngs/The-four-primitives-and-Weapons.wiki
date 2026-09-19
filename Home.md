@@ -11,3 +11,5 @@
 
 - [戦地設営の杭・刀の設置と回収](Planted-Weapons)
 - [天文現象・確認コマンド（月・流星・日食・月食）](Astronomical-Events)
+
+- [バイオーム別の天気・WMO分類・天候コマンド](Regional-Weather)
