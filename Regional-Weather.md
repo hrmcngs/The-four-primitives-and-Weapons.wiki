@@ -10,24 +10,28 @@
 
 | コマンド | 天候 | WMO参考コード |
 | --- | --- | --- |
-| `/climate set clear` | 晴れ | — |
-| `/climate set fog` | 霧 | 45 |
-| `/climate set drizzle` | 霧雨 | 51 |
-| `/climate set rain` | 雨 | 63 |
-| `/climate set heavy_rain` | 強い雨 | 65 |
-| `/climate set snow` | 雪 | 73 |
-| `/climate set heavy_snow` | 強い雪 | 75 |
-| `/climate set showers` | にわか雨 | 80 |
-| `/climate set thunderstorm` | 雷雨 | 95 |
-| `/climate set hail` | 雷を伴うひょう | 96 |
-| `/climate set sandstorm` | 砂嵐 | 31 |
-| `/climate set blowing_snow` | 地吹雪 | 38 |
-| `/climate auto` | 種類の固定を解除 | — |
-| `/climate status` | 現在地の天候を表示 | — |
+| `/weather clear` | 晴れ | — |
+| `/weather fog` | 霧 | 45 |
+| `/weather drizzle` | 霧雨 | 51 |
+| `/weather rain` | 雨 | 63 |
+| `/weather heavy_rain` | 強い雨 | 65 |
+| `/weather snow` | 雪 | 73 |
+| `/weather heavy_snow` | 強い雪 | 75 |
+| `/weather showers` | にわか雨 | 80 |
+| `/weather thunderstorm` | 雷雨 | 95 |
+| `/weather hail` | 雷を伴うひょう | 96 |
+| `/weather sandstorm` | 砂嵐 | 31 |
+| `/weather blowing_snow` | 地吹雪 | 38 |
+| `/weather auto` | 種類の固定を解除 | — |
+| `/weather status` | 現在地の天候を表示 | — |
 
 指定した種類はワールドに保存され、参加・リスポーン・ディメンション移動時にも同期されます。種類の指定はオーバーワールド全体で共有し、実際に発生するかは各地点のバイオームと時刻で判定します。禁止された場所では晴れになります。
 
-降水を伴う種類を指定すると、バニラの降水時間を12000 tick（通常速度で約10分）に設定します。種類の固定自体に有効期限はありませんが、降水時間が終わると雨・雪・ひょうは止まります。`/weather clear`でも降水を止められます。霧・砂嵐・地吹雪の固定を止める場合は`/climate set clear`または`/climate auto`を使ってください。自動に戻す操作だけではバニラの雨は開始しません。
+`/weather <種類> [期間]`で指定できます。期間は`600`（tick）、`30s`（秒）、`1d`（ゲーム内の1日）のように書き、省略すると12000 tick（通常速度で約10分）です。例えば`/weather heavy_rain 60s`。`/weather thunder`は`thunderstorm`と同じです。
+
+期間はバニラの晴天・降水タイマーに適用します。種類の固定自体には有効期限がなく、降水時間が終わると雨・雪・ひょうは止まりますが、霧・砂嵐・地吹雪は`/weather clear`または`/weather auto`まで固定されます。自動に戻す操作だけでは雨は開始しません。`/weather rain`は雨の種類を固定します。自動分類で降水を開始する場合は`/weather rain`の後に`/weather auto`を実行してください。
+
+以前の`/climate set <種類>`、`/climate auto`、`/climate status`も互換用に使えます。
 
 ## 発生条件
 
@@ -47,15 +51,15 @@
 
 ```mcfunction
 /time set 18000
-/climate set rain
-/climate status
+/weather rain
+/weather status
 ```
 
 自動天候の雨を確認する場合は次の順番です。
 
 ```mcfunction
-/climate auto
 /weather rain
+/weather auto
 ```
 
 自動モードはバニラの雨・雷の周期を使い、6000 tickごとのパターンとバイオーム条件から種類を選びます。晴天時の湿潤地では一部の明け方に霧が出ます。にわか雨は600 tick周期で360 tickの降水と240 tickの休止を繰り返します。
