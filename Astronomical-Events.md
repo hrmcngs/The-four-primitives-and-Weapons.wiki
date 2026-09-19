@@ -1,7 +1,7 @@
 # 天文現象・確認コマンド
 
 月の大きさの変化、ブルームーン、ブラッドムーン、流星・流星群、日食・月食の確認方法です。
-天文現象を追加した本体MODのビルドが必要です。VanillaLiteを使う場合は **2.0.5-test以降の対応版**を選択して有効にしてください。
+天文現象を追加した本体MODのビルドが必要です。VanillaLiteを使う場合は **2.0.6-test以降の対応版**を選択して有効にしてください。
 
 ## 使用条件
 
@@ -88,7 +88,7 @@
 - 天文現象に対応した本体MODを読み込んでいるか確認してください。
 - オーバーワールドの屋外・晴天で確認してください。
 - 流星が動かない場合は `/gamerule doDaylightCycle true` を実行してください。
-- VanillaLiteは2.0.5-test以降の対応版を選択し、有効にしてください。他の空を置き換えるシェーダーでは反映されない場合があります。
+- VanillaLiteは2.0.6-test以降の対応版を選択し、有効にしてください。他の空を置き換えるシェーダーでは反映されない場合があります。
 
 
 ## 流星群と月を個別に指定する
@@ -113,7 +113,7 @@
 | `/astronomy moon size <倍率>` | 0.25〜4.0。または `auto` で自然周期 |
 | `/astronomy moon phase <月相>` | 0:満月、1:居待月、2:下弦、3:二十三夜、4:新月、5:三日月、6:上弦、7:十三夜。または `auto` |
 | `/astronomy moon color <色>` | `auto`, `normal`（白）, `blue`, `blood`, `gold`, `jade`, `violet`, `rose` |
-| `/astronomy meteors <設定>` | `on`:流星群、`off`:流星を非表示、`auto`:自然周期 |
+| `/astronomy meteors <設定>` | `on`:昼も表示する流星群、`off`:流星を非表示、`auto`:自然周期 |
 | `/astronomy effects <設定>` | `on` / `off`:月の色によるプレイヤー効果 |
 | `/astronomy status` | 現在の設定を表示 |
 | `/astronomy reset` | 全指定を解除し、自然周期・色効果有効へ戻す |
@@ -152,7 +152,7 @@ bash sh/menu.sh
 bash sh/generate/generate-time-commands.sh
 ```
 
-SBCLが必要です。日時・大きさ・形・色・流星・効果・時間進行・天候を順に選びます。
+SBCLが必要です。日時・大きさ・形・色・流星・日食・月食・効果・時間進行・天候を順に選びます。
 結果は `run/generated_commands/astronomy-<日時>/commands.txt` と `generated.mcfunction` に保存します。
 ゲームへ自動送信せず、表示されたコマンドを上から順に実行します。
 検証は `bash sh/test/test-astronomy.sh` で実行できます。
@@ -180,4 +180,50 @@ SBCLが必要です。日時・大きさ・形・色・流星・効果・時間�
 例: `/astronomy moon vanilla 5` も三日月になります。夜でなければ `/time set night` を実行してください。
 shの天文コマンド生成でも、時刻選択の次に「月のプリセット」からバニラの8相を選べます。
 白・通常サイズ・選択した月相が初期値になり、その後に大きさや色を変更することもできます。
-VanillaLite 2.0.5-testのまま対応します。自然周期へ戻す場合は `/astronomy reset` を実行します。
+VanillaLite 2.0.6-testのまま対応します。自然周期へ戻す場合は `/astronomy reset` を実行します。
+
+
+## 天文現象を同時に有効にする
+
+月の大きさ・形・色、流星群、日食、月食は個別に設定でき、後のコマンドで他の指定は消えません。
+同じ月の色や大きさはそれぞれ1つですが、「大きい青い満月＋流星群＋月食」などを組み合わせられます。
+
+```mcfunction
+/weather clear
+/time set 18000
+/astronomy moon size 1.2
+/astronomy moon phase 0
+/astronomy moon color blue
+/astronomy meteors on
+/astronomy eclipse lunar on
+```
+
+この状態から日食も有効にできます。太陽が見える時刻へ移動しても、月・流星・月食の設定は保持されます。
+
+```mcfunction
+/astronomy eclipse solar on
+/time set 6000
+```
+
+| コマンド | 動作 |
+| --- | --- |
+| `/astronomy eclipse solar on` | 日付を問わず、日食の最大状態（進行0.5）を維持 |
+| `/astronomy eclipse lunar on` | 日付・満ち欠けを問わず、月食の最大強度（1.0）を維持 |
+| `/astronomy eclipse solar 0.3` | 日食の進行を0〜1で指定（0:開始、0.5:最大、1:終了） |
+| `/astronomy eclipse lunar 0.5` | 月食の強度を0〜1で指定（0:通常、1:最も暗い） |
+| `/astronomy eclipse solar off` | 日食だけを解除 |
+| `/astronomy eclipse lunar off` | 月食だけを解除 |
+| `/astronomy eclipse solar auto` | 日食だけを自然周期へ戻す |
+| `/astronomy eclipse lunar auto` | 月食だけを自然周期へ戻す |
+| `/astronomy reset` | すべての指定を解除して自然周期へ戻す |
+
+太陽と月の位置はバニラどおりです。両方の食を有効にしても、太陽が見える時間は日食、
+月が見える時間は月食を確認します。新月は見えないため、月食の観察には満月などを指定してください。
+手動の流星群（on）は昼も表示し、自然発生（auto）は夜のみです。天候による減光は維持されます。
+月食は選択した月の色に重なって暗く赤銅色になるため、色の見え方も変わります。
+バニラ月プリセットも日食・月食の指定を保持します。
+
+手動の食は固定した状態を維持し、自然周期の食は時刻に合わせて進行します。
+設定は保存・同期され、旧保存データの食の設定はautoとして読み込まれます。
+本体とマルチプレイのクライアント・サーバーを同じ対応版に更新してください。
+VanillaLiteは2.0.6-testを使用します。shメニューでも日食と月食を別々に指定できます。
