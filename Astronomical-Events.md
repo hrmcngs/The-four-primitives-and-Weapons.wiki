@@ -156,3 +156,28 @@ SBCLが必要です。日時・大きさ・形・色・流星・効果・時間�
 結果は `run/generated_commands/astronomy-<日時>/commands.txt` と `generated.mcfunction` に保存します。
 ゲームへ自動送信せず、表示されたコマンドを上から順に実行します。
 検証は `bash sh/test/test-astronomy.sh` で実行できます。
+
+
+## バニラの三日月・半月
+
+白色・通常サイズのバニラ月を一度に設定できます。流星群の設定や日時は維持します。
+
+```mcfunction
+/astronomy moon vanilla crescent
+```
+
+| 月の形 | 指定名 | 月相番号 |
+| --- | --- | --- |
+| 満月 | `full` | 0 |
+| 居待月 | `waning_gibbous` | 1 |
+| 下弦（半月） | `last_quarter` | 2 |
+| 欠けていく三日月 | `waning_crescent` | 3 |
+| 新月（見えない） | `new` | 4 |
+| 三日月 | `crescent` | 5 |
+| 上弦（半月） | `first_quarter` | 6 |
+| 十三夜 | `waxing_gibbous` | 7 |
+
+例: `/astronomy moon vanilla 5` も三日月になります。夜でなければ `/time set night` を実行してください。
+shの天文コマンド生成でも、時刻選択の次に「月のプリセット」からバニラの8相を選べます。
+白・通常サイズ・選択した月相が初期値になり、その後に大きさや色を変更することもできます。
+VanillaLite 2.0.5-testのまま対応します。自然周期へ戻す場合は `/astronomy reset` を実行します。
