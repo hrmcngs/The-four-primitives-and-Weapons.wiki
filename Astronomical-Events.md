@@ -241,3 +241,5 @@ VanillaLite 2.0.9-testでは、全スタイルでバニラの四角い太陽を�
 日食が進むほど太陽光・空・霧・雲が徐々に暗くなり、終了すると元に戻ります。手動設定の変更も最大約5秒で滑らかに反映されます。松明などのブロック光は維持し、夜間や他のディメンションには日食の減光を適用しません。シェーダーなしとVanillaLite 2.0.11-test（Oculus 1.8.0）に対応しています。
 
 確認例: `/time set 6000` → `/astronomy eclipse solar on`。戻す場合は`/astronomy eclipse solar off`、自然周期へ戻す場合は`/astronomy eclipse solar auto`。
+
+周期・通知・描画の詳細は[月の周期・天文現象の仕様](Lunar-Cycle)を参照してください。
