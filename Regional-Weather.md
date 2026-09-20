@@ -130,3 +130,7 @@ data/the_four_primitives_and_weapons/tags/worldgen/biome/weather/sandstorms.json
 例えば`no_rain.json`に`{"replace":false,"values":["minecraft:desert"]}`を追加すると、砂漠の夜間の例外より禁止タグが優先され、砂漠でも雨が降らなくなります。`sandstorms`は乾燥バイオームに対して有効です。タグから禁止を外しても、寒冷地・乾燥地などの基本条件は残ります。
 
 検証: `bash sh/test/test-regional-weather.sh`
+
+## 霧雨・雨の視認性修正
+
+VanillaLite 2.0.12-testでは雨の透明度を調整し、水粒子の間引きを減らしています。MOD側では雨筋の見た目の濃さを降水強度・音量と分離し、霧雨の粒子を視点付近の12ブロック四方、高さ-1〜+3ブロックに生成します。霧雨の基本粒子数は2から4へ増やし、表示設定による減量は維持しています。反映にはMOD更新後の再起動と2.0.12-testの選択が必要です。
