@@ -39,4 +39,4 @@
 
 検証時のサイズは5,154,047 → 4,815,543 bytes（338,504 bytes、約6.57%削減）。1,394クラスのクラス構成・メソッド情報・行番号と、2,197件の非クラスエントリの内容一致、ZIP CRCを確認しました。
 
-比較検証: `python3 scripts/verify/compact_jar.py <圧縮前.jar> <圧縮後.jar>`。通常は`./gradlew build --offline`で自動適用されます。圧縮してサイズが増える場合は元のJARを維持します。容量削減率はラグやFPSの改善率とは別です。
+比較検証: `bash sh/test/verify-compact-jar.sh <圧縮前.jar> <圧縮後.jar>`。通常は`./gradlew build --offline`で自動適用されます。圧縮してサイズが増える場合は元のJARを維持します。容量削減率はラグやFPSの改善率とは別です。
