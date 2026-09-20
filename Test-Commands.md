@@ -5,6 +5,12 @@ MOD のテスト/デバッグ用コマンド集。権限レベル 2 以上が必
 
 ## 概要
 
+ゲーム内コマンドの結果・説明・エラーは、日本語と英語に対応しています。Minecraftの「設定 → 言語」で日本語またはEnglishを選ぶと、受信したメッセージがその言語で表示されます。`/test`に加え、天候・天文・技切り替え・難易度情報・鞘調整・属性ダメージ・特性Mob生成・結晶・侵攻・distanceScalingなどが対象です。コマンド名や入力するIDは従来どおりです。生の戦闘ログ、ユーザーが付けた名前、外部例外の内容は翻訳しません。
+
+自動検証: `bash sh/test/test-command-localization.sh`。日英の翻訳キー、埋め込み引数、天候名などの入れ子表示、英語での語順変更を確認します。今回はゲーム内表示の対応で、`menu.sh`の生成画面は対象外です。
+
+Command results, descriptions, and errors support Japanese and English. Choose your language in Minecraft's **Options → Language** menu. Command names and IDs remain unchanged. Raw combat logs, player-defined names, and external exception messages are not translated.
+
 | カテゴリ | サブコマンド |
 |---|---|
 | Mobスポーン | `trait`, `traitall`, `debugmob` |
